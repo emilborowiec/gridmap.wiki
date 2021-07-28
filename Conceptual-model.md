@@ -1,4 +1,4 @@
-###GridMap
+### GridMap
 
 - Width
 - Height
@@ -19,5 +19,17 @@
 - Y
 - Features
 
-```dot
+```puml
+@startdot
+digraph Model {
+  GridMap -> Feature;
+  GridMap -> Cell;
+  GridMap -> AdjacencyGraph;
+  AdjacencyGraph -> Cell;
+  Feature -> Property;
+  Feature -> GridGeometry;
+  GridGeometry -> AdjacencyGraph;
+  Cell -> Feature
+}
+@enddot
 ```
